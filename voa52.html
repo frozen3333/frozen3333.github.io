@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>VOA 英语 52 课（上 1–26）</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      :root{
+        --bg:#f4f6f8; --surface:#ffffff; --surface2:#eaf0f6;
+        --ink:#14202e; --ink2:#43536a; --line:#d5dde6;
+        --navy:#16365c; --navy-ink:#ffffff;
+        --accent:#b3392e; --accent-soft:#fbeae8;
+        --gold:#8a5a00; --gold-soft:#fdf3d7;
+        --script-size:18px;
+        --radius:14px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d141d; --surface:#16212e; --surface2:#1d2c3d;
+          --ink:#eef3f8; --ink2:#a9bccd; --line:#2b3d52;
+          --navy:#2e5b8f; --navy-ink:#ffffff;
+          --accent:#e88a7f; --accent-soft:#3a2320;
+          --gold:#e5bc63; --gold-soft:#332a14;
+        }
+      }
+      *{box-sizing:border-box}
+      html{ -webkit-text-size-adjust:100%; }
+      body{ margin:0; background:var(--bg); color:var(--ink);
+        font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-size:17px; line-height:1.55; }
+      .en{ font-family:Georgia,"Times New Roman",serif; letter-spacing:.01em; }
+      main{ max-width:760px; margin:0 auto; padding:12px 12px 40px; }
+
+      .today{ background:var(--navy); color:var(--navy-ink); border-radius:14px; padding:14px 16px; }
+      .today .kicker{ font-size:13px; opacity:.85; margin:0 0 4px; }
+      .today h1{ font-size:19px; line-height:1.25; margin:0 0 2px; font-weight:700; }
+      .today .t-en{ font-size:22px; line-height:1.25; margin:2px 0 4px; }
+      .today .t-intro{ font-size:14.5px; opacity:.92; margin:0 0 8px; line-height:1.45; }
+      .today .t-preview{ background:rgba(255,255,255,.12); border-radius:10px; padding:9px 12px; margin:0 0 12px;
+        font-size:16px; line-height:1.45; }
+      .today .t-preview p{ margin:0 0 4px; } .today .t-preview p:last-child{ margin:0; opacity:.75; }
+      .today .row{ display:flex; gap:10px; flex-wrap:wrap; }
+      .btn{ appearance:none; border:0; cursor:pointer; border-radius:10px; padding:9px 16px;
+        font-size:16px; font-weight:600; font-family:inherit; min-height:44px; }
+      .btn-light{ background:#ffffff; color:#16365c; }
+      .btn-ghost{ background:transparent; color:inherit; border:1.5px solid currentColor; }
+      .btn-navy{ background:var(--navy); color:var(--navy-ink); }
+      .btn-line{ background:var(--surface); color:var(--ink); border:1.5px solid var(--line); }
+      .btn-accent{ background:var(--accent); color:#fff; }
+      @media (prefers-color-scheme: dark){ .btn-accent{ color:#1c0f0d; } }
+      .btn:active{ transform:scale(.98); }
+      .btn[disabled]{ opacity:.35; }
+
+      .howto{ margin:10px 2px 0; color:var(--ink2); font-size:14px; line-height:1.5; }
+      .howto b{ color:var(--ink); }
+
+      .searchbar{ margin:14px 0 4px; display:flex; gap:10px; }
+      .searchbar input{ flex:1; min-width:0; font-size:16px; font-family:inherit; padding:9px 12px;
+        border-radius:10px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); min-height:44px; }
+      .searchbar input::placeholder{ color:var(--ink2); }
+
+      .group-title{ display:flex; align-items:baseline; gap:10px; margin:20px 2px 8px; }
+      .group-title h2{ font-size:18px; margin:0; }
+      .group-title span{ color:var(--ink2); font-size:14px; }
+      .lesson-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+      .lesson-item{ width:100%; text-align:left; display:flex; align-items:center; gap:11px;
+        background:var(--surface); border:1.5px solid var(--line); border-radius:10px;
+        padding:9px 12px; cursor:pointer; font-family:inherit; color:var(--ink); min-height:54px; }
+      .lesson-item:active{ background:var(--surface2); }
+      .num{ flex:0 0 auto; width:36px; height:36px; border-radius:50%; background:var(--surface2);
+        color:var(--navy); display:flex; align-items:center; justify-content:center;
+        font-weight:700; font-size:16px; }
+      @media (prefers-color-scheme: dark){ .num{ color:#9fc2e8; } }
+      .lesson-item .tt{ flex:1; min-width:0; }
+      .lesson-item .tt .e{ display:block; font-size:17px; font-weight:600; line-height:1.3; }
+      .lesson-item .tt .z{ display:block; font-size:14px; color:var(--ink2); margin-top:0; }
+      .lesson-item .tt .meta{ display:block; font-size:12.5px; color:var(--ink2); margin-top:1px; }
+      .lesson-item .arrow{ color:var(--ink2); font-size:22px; flex:0 0 auto; }
+      .today-badge{ flex:0 0 auto; font-size:12.5px; font-weight:700; color:var(--gold);
+        background:var(--gold-soft); border-radius:999px; padding:4px 10px; }
+      .noresult{ display:none; color:var(--ink2); text-align:center; padding:26px 10px; }
+      .src-note{ margin:24px 2px 0; font-size:13.5px; color:var(--ink2); line-height:1.55; }
+      .src-note a{ color:var(--navy); }
+      @media (prefers-color-scheme: dark){ .src-note a{ color:#9fc2e8; } }
+
+      /* ---------- 课程详情：原文 ---------- */
+      .detail{ position:fixed; inset:0; background:var(--bg); z-index:40; overflow-y:auto;
+        -webkit-overflow-scrolling:touch; display:none; }
+      .detail.open{ display:block; }
+      .detail-inner{ max-width:760px; margin:0 auto; padding:10px 12px 44px; }
+      .detail-top{ display:flex; gap:10px; align-items:center; position:sticky; top:0;
+        background:var(--bg); padding:6px 0 8px; z-index:3; flex-wrap:wrap; }
+      .detail-top .spacer{ flex:1; }
+      .back-btn{ display:inline-flex; align-items:center; gap:6px; font-size:16px; font-weight:600; }
+      .font-btns{ display:flex; gap:6px; }
+      .font-btns .btn{ min-height:44px; padding:8px 13px; font-size:15px; }
+      .detail h2.kicker{ font-size:13.5px; color:var(--accent); margin:8px 0 2px; font-weight:700; }
+      .detail .d-en{ font-size:24px; line-height:1.25; margin:0; font-weight:700; }
+      .detail .d-zh{ font-size:16px; margin:2px 0 0; color:var(--ink2); }
+      mark.vocab{ background:var(--gold-soft); color:inherit; border-bottom:2px solid var(--gold);
+        border-radius:3px; padding:0 1px; cursor:pointer; }
+      mark.vocab:active{ background:var(--gold); color:#fff; }
+      .vocab-bar{ position:fixed; left:50%; transform:translateX(-50%); bottom:12px; z-index:55;
+        width:min(736px, calc(100vw - 20px)); background:var(--ink); color:var(--bg);
+        border-radius:12px; padding:11px 14px; display:none; gap:10px; align-items:flex-start;
+        box-shadow:0 8px 28px rgba(0,0,0,.28); }
+      .vocab-bar.show{ display:flex; }
+      .vocab-bar .vb-main{ flex:1; min-width:0; font-size:15px; line-height:1.5; }
+      .vocab-bar .vb-word{ font-size:17px; font-weight:700; }
+      .vocab-bar .vb-pos{ color:var(--gold); font-style:italic; margin-left:6px; font-size:14px; }
+      @media (prefers-color-scheme: dark){ .vocab-bar .vb-pos{ color:#e5bc63; } }
+      .vocab-bar .vb-def{ display:block; margin-top:2px; }
+      .vocab-bar .vb-close{ flex:0 0 auto; appearance:none; border:0; background:transparent; color:inherit;
+        font-size:24px; line-height:1; cursor:pointer; padding:2px 6px; min-height:44px; min-width:44px; }
+      .sec-title{ display:flex; align-items:baseline; gap:10px; margin:16px 2px 4px; }
+      .sec-title h3{ font-size:18px; margin:0; }
+      .sec-title span{ color:var(--ink2); font-size:14px; }
+      .sec-hint{ color:var(--ink2); font-size:13.5px; margin:0 2px 8px; line-height:1.45; }
+
+      .script{ background:var(--surface); border:1.5px solid var(--line); border-radius:10px; padding:2px 12px; }
+      .line{ padding:7px 0; border-bottom:1px solid var(--line); }
+      .line:last-child{ border-bottom:0; }
+                  .speaker{ display:inline-block; font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+        font-size:12.5px; font-weight:700; color:var(--navy); background:var(--surface2);
+        border-radius:999px; padding:1px 8px; margin:0 6px 0 0; vertical-align:2px; }
+      @media (prefers-color-scheme: dark){ .speaker{ color:#9fc2e8; } }
+      .line .txt{ font-size:var(--script-size); line-height:1.5; margin:0; overflow-wrap:break-word; display:inline; }
+      .line .txt.narr{ font-size:calc(var(--script-size) - 1px); color:var(--ink2); font-style:italic; }
+      .words-card{ background:var(--surface); border:1.5px solid var(--line); border-radius:10px; padding:2px 12px; }
+      .words{ list-style:none; margin:0; padding:0; }
+      .words li{ padding:7px 0; border-bottom:1px solid var(--line); }
+      .words li:last-child{ border-bottom:0; }
+            .words .w{ font-size:17px; font-weight:700; }
+      .words .pos{ font-size:14px; color:var(--accent); font-style:italic; margin-left:6px; }
+      .words .def{ display:block; font-size:15px; line-height:1.5; color:var(--ink); margin-top:1px; }
+      .official{ margin-top:14px; font-size:14px; color:var(--ink2); line-height:1.55; }
+      .official a{ color:var(--navy); font-weight:600; }
+      @media (prefers-color-scheme: dark){ .official a{ color:#9fc2e8; } }
+      .nav-row{ display:flex; gap:10px; margin-top:16px; }
+      .nav-row .btn{ flex:1; }
+      @media (prefers-reduced-motion: reduce){ .btn:active{ transform:none; } }
+    </style>
+  </head>
+  <body>
+    <main id="home">
+      <section class="today" aria-label="今日一课">
+        <p class="kicker">VOA Let's Learn English · Level 1 · 52 课全文原文</p>
+        <h1>今天这一课</h1>
+        <p class="t-en en" id="todayEn"></p>
+        <p class="t-intro en" id="todayIntro"></p>
+        <div class="t-preview en" id="todayPreview"></div>
+        <div class="row">
+          <button class="btn btn-light" id="todayOpen" type="button">读这一课原文 →</button>
+        </div>
+      </section>
+
+      <p class="howto">每课只放<b>完整原文</b>。基础词不注释——只把<b>少数可能卡住的难词和短语</b>标黄，点一下看<b>中文</b>释义；每课末尾附难词表。</p>
+
+      <div class="searchbar">
+        <input id="search" type="search" placeholder="搜课程：标题、中文名，或课文里的英文词" aria-label="搜索课程" />
+      </div>
+      <p class="noresult" id="noresult">没找到，换个词试试。</p>
+
+      <div id="groups"></div>
+
+      <p class="src-note">课程来源：VOA 美国之音 Learning English《Let's Learn English》Level 1（初级，共 52 课，主角 Anna 在华盛顿的生活故事）。本页课文为课程原文（来源页每页底部注明 Source: Voice of America），按官方课序汇编；难词注释为本页从原版生词中精选并配中文释义；每课末尾附该课原文页链接。配套视频与练习册：<a href="https://docs.voanews.eu/en-US-LEARN/2019/11/26/f44e8369-33f7-4924-9769-dd7a74c31165.pdf" target="_blank" rel="noopener">官方完整教材 PDF（英文）</a>。</p>
+    </main>
+
+    <div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="课程原文">
+      <div class="detail-inner">
+        <div class="detail-top">
+          <button class="btn btn-line back-btn" id="backBtn" type="button">← 回到目录</button>
+          <span class="spacer"></span>
+          <span class="font-btns" aria-label="字号">
+            <button class="btn btn-line" id="fontDown" type="button">A−</button>
+            <button class="btn btn-line" id="fontUp" type="button">A＋</button>
+          </span>
+        </div>
+        <h2 class="kicker" id="dKicker"></h2>
+        <p class="d-en en" id="dEn"></p>
+        <p class="d-zh" id="dZh"></p>
+
+        <div class="sec-title"><h3>课文原文</h3><span id="dScriptMeta"></span></div>
+        <p class="sec-hint">完整对话，一句不删。<span style="white-space:nowrap">带 <mark class="vocab">黄色标记</mark> 的是本课难词，点词看中文释义。</span></p>
+        <div class="script" id="dScript"></div>
+
+        <div class="sec-title"><h3>难词注释</h3><span id="dWordsMeta"></span></div>
+        <p class="sec-hint">只选了少数难词，配中文释义；已在上面的课文里标出。没列出的都是常用词。</p>
+        <div class="words-card"><ul class="words" id="dWords"></ul></div>
+
+        <p class="official" id="dOfficial"></p>
+
+        <div class="nav-row">
+          <button class="btn btn-line" id="prevBtn" type="button">← 上一课</button>
+          <button class="btn btn-navy" id="nextBtn" type="button">下一课 →</button>
+        </div>
+      </div>
+      <div class="vocab-bar" id="vocabBar" role="status">
+        <div class="vb-main"><span class="vb-word en" id="vbWord"></span><span class="vb-pos en" id="vbPos"></span><span class="vb-def" id="vbDef"></span></div>
+        <button class="vb-close" id="vbClose" type="button" aria-label="关闭释义">×</button>
+      </div>
+    </div>
+
+    <script>
+      var LESSONS = [{"n":1,"en":"Welcome!","zh":"欢迎！","intro":"In this lesson Anna moves to Washington, DC. She meets Pete at her new apartment. They fumble around a bit. There is a bit of confusion about the spelling of her","script":["Pete: Hi! Are you Anna?","Anna: Yes! Hi there! Are you Pete?","Pete: I am Pete","Anna: Nice to meet you","Anna: Let's try that again. I'm Anna","Pete: I'm Pete. \"Anna\" Is that A-N-A?","Anna: No. A-N-N-A","Pete: Well, Anna with two \"n's\" ... Welcome to ... 1400 Irving Street!","Anna: My new apartment! Yes!"],"words":[],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-1-welcome-discourse.htm"},{"n":2,"en":"Hello, I'm Anna!","zh":"你好，我是 Anna！","intro":"In this lesson Anna meets Jonathon who lives in the same apartment building. Anna explains that Marsha is her roommate. Pete reminds Anna to call Marsha at work to tell her she","script":["Jonathan: Hey, Pete! Who’s your friend?","Pete: She is Anna. She is new to D.C.","Jonathan: Where are you from?","Anna: I am from a small town.","Jonathan: Well, welcome to D.C.","Anna: Thank you.","Jonathan: I am Jonathan. I am in apartment B4.","Anna: I am in apartment C2. Marsha is my roommate.","Jonathan: I know Marsha. She is nice.","Pete: And I am in Apartment D7. I have to go now.","Anna: Oh!","Pete: Remember to call Marsha at work. Tell her you’re here.","Anna: Right, thanks, Pete. Nice to meet you!","Jonathan: You too, Bye.","Anna: Apartment C2, here I come!"],"words":[["roommate","n.","室友；合住一间房或一套房的人"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-2-hello-im-anna-discourse.htm"},{"n":3,"en":"I'm Here!","zh":"我到了！","intro":"In this lesson Anna is in her new apartment. She wants to cook dinner. She tries to call Marsha for help but calls the wrong number. Marsha tells Anna the location of the","script":["Anna: I am in my new apartment! Great! I live with Marsha. We’re roommates. I want to cook dinner. Oh! Hmmm. Is there a supermarket near here? Marsha knows. Marsha's work number is 555-8986.","Man: Hello.","Anna: Hello. Is this Marsha? It is Anna.","Man: I am sorry. You have the wrong number.","Anna: Oh. Is this 555-8986?","Man: No. This is 555-8689.","Anna: Oh. Excuse me!","Man: Okay. 'Bye.","Anna: One more time. 555-8986. Please be Marsha.","Marsha: Hello. This is Marsha.","Anna: Yes, Marsha. I want to cook dinner.","Marsha: Excuse me? Anna? Is that you?","Anna: Oh, yes. I am here!","Marsha: Good. You are there.","Anna: I want to find a supermarket.","Marsha: Oh, okay. The supermarket is at 1500 Irving Street. It is near the apartment.","Anna: Great! Goodbye!","Marsha: Goodbye, Anna. (Later)","Anna: There is a big supermarket on our street. And Marsha says I am a good cook! Until next time! Bye!"],"words":[],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-3-im-here-discourse.htm"},{"n":4,"en":"What Is It?","zh":"这是什么？","intro":"Anna is new to Washington, DC. She meets her friends to go out for coffee. Anna has many things in her bag. Quick Links","script":["Anna: Pete, hi! Hi, we are here!","Pete: Hi, Anna! Hi, Marsha!","Anna: Hi!","Pete: How are you two?","Marsha: I am great!","Anna: You know, Pete, I am new to D.C. The city is big.","Pete: Yeah. But you learn a little more every day. How's the new apartment?","Anna: The new apartment is great! Let's get coffee!","Marsha: Anna, do you have a pen?","Anna: Yes. I have a pen in my bag.","Anna: I have a …","Pete: It is not a pen. It is a book. It is a big book.","Anna: Yes. Yes it is, Pete. I know I have a pen, though…","Anna: I have a ....","Marsha: It is not a pen, Anna ... a toy?","Anna: I have a ....","Pete: And it is a pillow!","Anna: Pete, Marsha, I know I have a pen.","Marsha: Anna, it is a map.","Pete: Why do you have a map of the world?","Anna: Pete, Marsha. Now I know I have a pen.","Pete: And now you have a lamp.","Marsha: Anna.","Anna: I have a pen! Let’s get coffee!"],"words":[],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-4-what-is-it-discourse.htm"},{"n":5,"en":"Where Are You?","zh":"你在哪儿？","intro":"In this lesson Anna visits Marsha at a friend's house. Anna and Marsha see many rooms in the house. They talk about what people do in each room.","script":["Anna: Hello, everyone! Today my friend Marsha is at her friend's house. She says it is beautiful. I want to see this house! Here we are!","Anna: Marsha, I am in the kitchen! It is a beautiful kitchen!","Marsha: It is beautiful. We cook in the kitchen.","Anna: I eat in the kitchen.","Marsha: We relax in the living room.","Anna: I relax in the living room. Marsha, let’s go upstairs!","Marsha: Anna? Where are you?","Anna: Marsha, I am in the bathroom! I wash in the bathroom.","Marsha: I am in the bedroom. We sleep in the bedroom.","Anna: I sleep in the bedroom!"],"words":[],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-5-where-are-you-discourse.htm"},{"n":6,"en":"Where Is the Gym?","zh":"健身房在哪儿？","intro":"In this lesson Anna is looking for the gym in her new apartment building. She meets Pete and he gives her directions. Anna finds many different places in the apartment","script":["Anna: Hi there! I’m Anna and I live in Washington, D.C. Every day I learn more about this great city. People in Washington like to work out! Oh, hi, Pete. How’s it going?","Pete: Hi, Anna. It’s going great. How’s it going with you?","Anna: Things are awesome! Pete, I want to work out. Where is the gym?","Pete: The gym is across from the lounge. It’s next to the mailroom. Go that way.","Anna: Thanks, Pete! (Anna walks away)","Pete: No, Anna! Not that way! Go that way! (In the mailroom)","Anna: Oh, Pete. This is not the gym.","Pete: That’s right, Anna. This is the mailroom.","Anna: The gym is across from … what?","Pete: The gym is across from the lounge.","Anna: Across from the lounge. Right. Thanks! (In the lounge)","Anna: Pete! This is not the gym!","Pete: The gym is across from the lounge. It is behind the lobby.","Anna: Right. Right. See you.","Pete: See you, Anna!","Anna: See you.","Pete: See you, Anna. (In the garage)","Anna: This is not the gym. This is a parking garage.","Anna: Hello? Pete? (On the rooftop)","Anna: This is not a gym. This is a rooftop. (In the gym)","Anna: Pete! Pete?","Pete: I want to work out too! Join me!","Anna: I’m good."],"words":[["lobby","n.","大厅；建筑入口处的公共大厅"],["lounge","n.","休息室；供放松休息的房间"],["rooftop","n.","屋顶；房顶平台"],["work out","phrasal verb.","锻炼；健身"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-6-where-is-the-gym-discourse.htm"},{"n":7,"en":"What Are You Doing?","zh":"你在做什么？","intro":"In this lesson Anna is starting her work at The News. She goes around the office meeting her co-workers. She learns they are all busy.","script":["Caty: Come in.","Caty: Well, Anna, welcome.","Anna: Thank you.","Caty: I am your boss, Caty Weaver. But, please call me Caty.","Anna: Thank you, Ms. Weaver.","Caty: Just Caty.","Anna: Sure thing, Ms. Weaver.","Caty: Okay then. Are you excited?","Anna: Yes, I am excited!","Caty: So sorry, but I am busy. Please meet your co-workers. But remember, they are busy working.","Anna: Sure. Thanks, Ms. Weaver.","Anna: Hi there! I’m Anna.","Anne: Hi, Anna. I’m Anne.","Anna: Nice to meet you. What are you doing?","Anne: Um, I’m writing.","Anna: You are writing! You are writing a lot!","Anna: (Spills papers) Oh! Oh dear.","Anne: No! No! That's okay.","Anna: I am sorry!","Anne: That’s okay. Really.","Anna: I am sorry!","Anne: Please. Please. Please stop. Please.","Anna: Sorry. Sorry.","Jonathan: (in the studio) “and people all around the world are waiting to hear news about the next president…”","Anna: Jonathan, hi! Remember me? I live in your building.","Jonathan: Oh. Uh. Hi, Anna.","Anna: What are you doing?","Jonathan: I am doing my show!","Anna: Oh, sorry. Are you recording?","Jonathan: Yes! And, now I have to record again!","Anna: Sorry. Have a good show.","Jonathan: Thank you.","Anna: Sorry.","Amelia: The word of the day is social. Social -","Anna: Oh! Hi!","Amelia: - is an adjective.","Anna: Hi! I’m Anna!","Amelia: Hi. I’m Amelia.","Anna: Nice to meet you!","Anna: What are you doing?","Amelia: I’m reading.","Anna: Are you reading the news? Hi!","Amelia: No, I’m reading for my show.","Amelia: (to camera person) Can I read again?","Anna: Sorry.","Anna: This day is not going well.","Caty: Anna! Hi! What’re you doing?","Anna: I am bothering people, Ms. Weaver.","Caty: Let’s go to my office and talk.","Anna: I like to talk with you, Ms. Weaver.","Caty: It’s Caty.","Anna: Right. Thanks ... Ms. Weaver"],"words":[["bother","v.","打扰；使烦恼"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-7-what-are-you-doing-discourse.htm"},{"n":8,"en":"Are You Busy?","zh":"你忙吗？","intro":"In this lesson Anna wants to apologize to her co-workers. She learns what they do at the same time every day. Quick Links","script":["Anna: Hi, Anne. Are you busy?","Anne: Hi, Anna. Yes. At 10 a.m. I am writing. Every day I do my morning show. Sorry!","Anna: Okay. See you later, maybe.","Anne: Maybe I’ll see you later.","Anna: Hi, Jonathan. Are you busy?","Jonathan: Yes, I’m busy. When the studio light is on, I am recording my evening show.","Anna: Right. Sorry about yesterday.","Jonathan: No worries.","Anna: May I see the studio?","Jonathan: Um, maybe another time? Right now I am busy.","Anna: Sure. Okay, ’bye.","Jonathan: ‘Bye.","Anna: Hi, Amelia! Are you busy?","Amelia: I’m a little busy.","Anna: I want to say I’m sorry for yesterday.","Amelia: It’s okay, Anna.","Anna: Well, I am sorry.","Amelia: It’s okay, Anna. Come by this afternoon.","Anna: Okay.","Caty: Anna.","Anna: Yes, Ms. Weaver.","Caty: Are you busy?","Anna: Yes, Ms. Weaver. I am busy.","Caty: My office. 5:00 p.m.","Anna: 5:00 p.m.","Caty: Come in. Co-Workers: Surprise!","Anna: A party! Awesome! And I still have my job! Phew!* Until next time! * Phew! is a sound used to show that you are relieved, tired, or hot"],"words":[["apologize","v.","道歉；认错"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-8-are-you-busy-discourse.htm"},{"n":9,"en":"Is It Cold?","zh":"天冷吗？","intro":"In this lesson Anna wants to know about the weather in Washington, D.C. She asks her phone. The phone tells her about the weather - but is the phone right?","script":["Anna: Oh, hi, everyone! Here in Washington, DC, the weather changes often. One day is cold and windy. But the next day is warm and sunny! So, every day I check the forecast. Hello, Phone? What is today’s temperature?","Phone: Today it is 18 degrees ...","Anna: Eighteen degrees! That is cold!","Phone: … eighteen degrees Celsius.","Anna: Oh, Celsius. That is 65 degrees Fahrenheit. That’s warm.","Phone: Yes, Anna. It is warm.","Anna: Excuse me, Phone. Is it windy today?","Phone: No, it is not windy today.","Anna: Is it sunny today?","Phone: Yes, Anna. It is sunny.","Anna: Excuse me, Phone?","Phone: Yes, Anna.","Anna: Is it snowy today?","Phone: No, Anna. It is not snowy.","Anna: Thank you, Phone!","Anna: Today the weather is warm and sunny -- great for seeing Washington, D.C.","Anna: Phone! It is not warm and sunny! It is cold and windy and snowy!","Phone: Anna, it is not cold, windy, or snowy. It is warm and sunny … in Mexico City, Mexico.","Anna: Oh. I see. Mexico.","Anna: Washington weather changes often. Remember to check the forecast -- the right forecast.","Phone: Yes, Anna. Next time remember to check the right fore…","Anna: Okay, thank you Phone. Goodbye, Phone.","Anna: Until next time!"],"words":[["Celsius","adj.","摄氏（温度单位，如 20°C）"],["Fahrenheit","adj.","华氏（温度单位，如 68°F）"],["forecast","n.","预报（尤指天气预报）"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-9-is-it-cold-discourse.htm"},{"n":10,"en":"Come Over to My Place","zh":"来我家坐坐","intro":"In this lesson Ashley is visiting Anna. She calls to find out how to go to Anna's apartment. Ashley learns about Anna's neighborhood.","script":["Anna: Hi Ashley!","Ashley: Hi Anna! I’m coming to your apartment. Where is your apartment?","Anna: My apartment is near the Columbia Heights Metro.","Ashley: It is near the Columbia Heights Metro?","Anna: Yes. Exit the Metro and turn right. Then at the bus station turn left. Then walk straight ahead.","Ashley: Okay. Exit Metro, turn right, turn left, then go straight ahead?","Anna: Yes. My apartment is near a coffee shop.","Ashley: Okay. See you soon!","Anna: Hi, Ashley.","Ashley: Anna, Which coffee shop? There are three coffee shops.","Anna: Okay, my apartment is across from a big department store.","Ashley: A big department store? Ah, I see it!","Anna: Okay! Bye, Ashley. See you soon!","Ashley: Okay. See you soon.","Anna: Ashley! Ashley! Ashley! Over here! It’s Anna! It’s Anna! Hi!","Anna: I love having my friends over. Come on!","Ashley: Great!"],"words":[["department store","n.","百货商店；百货公司"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-10-come-over-to-my-place-discourse.htm"},{"n":11,"en":"This Is My Neighborhood","zh":"这是我住的街区","intro":"In this lesson Anna has many things to do. She needs to go to the library, post office, bank, and store. Marsha helps her find these places in their neighborhood.","script":["Anna: Hello! DC is a city for walking. In our neighborhood, I can do all my errands. Marsha, before we get ice cream, I need to return three books to the library. Where is the library?","Marsha: It is on this street on the corner.","Anna: Awesome!","Marsha: Let's go!","Anna: Marsha, I can return the books here.","Marsha: Anna, what are those in the books?","Anna: Marsha, these are letters to my family and friends back home … four letters! Is there a post office near here?","Marsha: Um, no. The post office is far from here. But there is a mailbox across from the store.","Anna: Awesome! Let’s go! (At the mailbox)","Anna: Marsha, now I need to buy stamps.","Marsha: Do you have cash?","Anna: No. Is there a bank near here?","Marsha: There is a bank behind you.","Anna: Thanks, Marsha. You know our neighborhood so well.","Anna: Now I have cash. I can buy stamps.","Marsha: That store sells stamps.","Anna: Wait here.","Anna: I have stamps.","Marsha: Wow, you’re fast.","Anna: Thank you, thank you letters, for sending my words… my love … to my family and friends -","Marsha: Do you have more cash?","Anna: I do!","Marsh and Anna: Ice cream!!","Anna: I love my new neighborhood! Everything is near our apartment! Even hair salons*, and ice cream!","Anna: Until next time!"],"words":[["errand","n.","差事；外出要办的小事（如买东西、寄信）"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-11-this-is-my-neighborhood-discourse.htm"},{"n":12,"en":"Meet My Family","zh":"认识一下我的家人","intro":"In this lesson Anna is feeling homesick. Marsha helps her by listening to her talk about her family. Quick Links","script":["Anna: Hello! Washington, D.C. has many beautiful parks. In fact, this park reminds me of my home very far away.","Marsha: Anna, here's your coffee.","Anna: Thanks, Marsha.","Marsha: What's wrong?","Anna: I'm thinking about my family. I'm feeling homesick.","Marsha: Do you want to talk about it?","Anna: Sure! I have some photos.","Marsha: Yes. Yes, you do!","Anna: Photos really help.","Anna: This is my mother and this is my father. They are rodeo clowns.","Marsha: What do rodeo clowns do?","Anna: They make jokes at a rodeo. They make people laugh.","Marsha: That-That';s very different.","Marsha: Who is that woman in the picture?","Anna: That is my Aunt Lavender. She is my mom's sister. She loves gardening and makes spoons.","Marsha: She makes spoons?","Anna: Of course.","Marsha: That, too, is very different.","Anna: Oh! This is my Uncle John. He is my father's brother.","Marsha: What does Uncle John do?","Anna: He's a chicken farmer. And makes guitars. He's awesome, and I'm his favorite niece.","Marsha: Who are they?","Anna: They are my cousins. They are my Uncle John's daughter and son.","Marsha: What do they do?","Anna: They raise sheep and make sweaters.","Marsha: Yeah, that's not a surprise.","Marsha: Thanks for showing me your family photos. Your family is very different.","Anna: I do feel better. Thanks for listening. I have many more photos!","Marsha: Yeah. Yeah, you do.","Anna: Washington, DC is my new home. But I like remembering my old home, too. Anna's Family Tree This is a family tree. Anna tells Marsha about her parents. Her mother and father are rodeo clowns. Her father's parents are from Italy. These grandparents speak Italian. Anna's mother's parents live in California. These grandparents have a farm and raise horses. Anna's mother's sister is Aunt Lavender. She loves gardening. Anna's father has a brother. His name is John. Uncle John makes guitars. Uncle John has a daughter and a son. They are Anna's cousins. They raise sheep. Anna's brother has two children. They are Anna's niece and nephew."],"words":[["homesick","adj.","想家的；思乡的"],["remind","v.","提醒；使想起"],["rodeo","n.","牛仔竞技表演（骑牛、套索等比赛）"],["nephew","n.","侄子；外甥（兄弟姐妹的儿子）"],["niece","n.","侄女；外甥女（兄弟姐妹的女儿）"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-12-meet-my-family-discourse.htm"},{"n":13,"en":"Happy Birthday, William Shakespeare!","zh":"莎士比亚，生日快乐！","intro":"In this lesson It's a Sunday afternoon in Washington, D.C. Anna is bored. She finds something interesting to do when she hears music playing.","script":["Anna: Hello! In Washington D.C. there are many things to do on a Sunday afternoon. I like to exercise. I like to shop. I like to garden. But today I feel bored. When I feel bored I always look for something unusual to do! I hear music. Let’s go see! What is going on here?","Rebecca: It’s a big birthday party for the writer William Shakespeare.","Anna: This is a party for William Shakespeare?","Rebecca: Yes!","Anna: Awesome!","Rebecca: Awesome!","Anna: This is a drum band. I never listen to a drum band. But today I am listening to a drum band because it’s Shakespeare’s birthday!","Anna: This is a puppet show. I never watch puppet shows. But today I am watching a puppet show because it’s Shakespeare’s birthday!","Anna: My clothes are usual. His clothes are unusual.","Anna: In Washington, D.C. seeing a politician or even the President is usual. Seeing the Queen of England is very unusual! Your majesty!","Anna: This is sword fighting. I never sword fight. But today I am sword fighting because it’s Shakespeare’s birthday!","Anna: There are many things to do on a Sunday in Washington, D.C. -- some usual, some unusual.","Anna: Today, I am not bored because … it is William Shakespeare’s birthday!"],"words":[["politician","n.","政客；从政者"],["puppet","n.","木偶；提线木偶"],["sword","n.","剑；长刃武器"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-13-happy-birthday-william-shakespeare-discourse.htm"},{"n":14,"en":"How About This?","zh":"这件怎么样？","intro":"In this lesson Anna is going to the theater with her friends. She does not know what to wear. She looks in a magazine to get help and gets a surprise.","script":["Anna: Hi, there! In Washington, D.C. people do many things in the evening. They go listen to music. They eat at a restaurant. They go to the theater.","Anna: Tonight I am going to the theater with my friends. But I don’t know what clothes to wear. Maybe this magazine can help.","Anna: Her clothes are beautiful! I really want a friend like her to help me.","Anna: Who are you?","Genie: I am Genie! You want help. I am here to help you find the right clothes!","Anna: Awesome! How about jeans and a t-shirt?","Genie: No! Jeans and a t-shirt are too casual. How about something more formal?","Anna: Sure!","Anna: Wow! Genie, this dress is beautiful. But it’s not the right size. It’s too small.","Genie: Yes, it is too small. But green looks great on you.","Anna: Thanks.","Genie: Take off the green dress. Let’s try a green shirt and a skirt.","Anna: Oh, Genie! This green shirt is too large and this orange skirt is too orange.","Genie: Yes, the right size for you is medium. Let’s try again.","Anna: Oh, I don’t like this outfit.","Genie: No. That does not match.","Anna: Nothing.","Anna: These clothes are formal: a suit jacket, a dress shirt and a tie! They look great!","Genie: Those clothes look great … for a man! Something is wrong.","Anna: Let me see.","Anna: There. Now try.","Genie: Oh. Thanks! Now these clothes look great on you!","Anna: They do! Um, Genie, can you put on a gold belt?","Genie: Sure!","Genie: That looks great.","Anna: Can you put on a jacket?","Genie: Why not?","Anna: I love the jacket! How about a hat?","Genie: Why not?","Genie: Mm, take off the hat. That’s better.","Anna: Genie, these clothes look and feel great! Let’s go to the theater!","Genie: Sorry, Anna. I have to help other friends. Go to the magazine if you want me to help again.","Anna: Thanks, Genie. Sure thing. Goodbye!","Genie: Goodbye!","Anna: There are many places in DC to go for a great evening out! And it’s nice to have a friend to help me look my best. Until next time! Bye!"],"words":[["casual","adj.","休闲的；日常随意的（穿着、场合）"],["formal","adj.","正式的；讲究礼仪的（穿着、场合）"],["outfit","n.","一套服装；全套搭配"],["put on","phrasal verb","穿上；戴上"],["take off","phrasal verb","脱下；摘掉（衣物）"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-14-how-about-this-discourse.htm"},{"n":15,"en":"I Love People Watching!","zh":"我喜欢看人来人往！","intro":"In this lesson Anna and her friends are eating lunch outside on a beautiful day in Washington, DC. They are people-watching. They like seeing the many different","script":["Anna: Hello! People from all over the world come to Washington, D.C. When I’m at work, I love eating lunch outside. I like to watch people walking by. They all look very different. Today, my friend Ashley is eating lunch with me.","Anna: Ashley, today the weather is beautiful, isn’t it?","Ashley: Yes, it is. Ahh. Ooh, we have to return to work!","Anna: No, we have time! Let’s people-watch a little more.","Ashley: Okay.","Anna: Oh, I know her. She works in my office! Keyana, hi! Come and join us!","Keyana: Hi Anna, how are you?","Anna: I’m doing great! Keyana, this is my friend Ashley.","Keyana: Hi, Ashley!","Anna: We need to return to work. But the weather is beautiful and people-watching is fun!","Keyana: I love people-watching too!","Anna: Well, have a seat! It is fun to see how people are different or the same.","Keyana: It is. For example, Anna, you are tall. But Ashley and I are short.","Anna: And Keyana, you and Ashley have brown eyes; I have blue eyes.","Keyana: You two have light skin and I have dark skin.","Anna: Ashley, you have straight hair. Keyana and I have curly hair.","Ashley: You have very curly hair, Anna.","Keyana: I need to return to work. See you, Anna! Nice to meet you Ashley!","Ashley: Bye, Keyana!","Ashley: Anna, I have to go, too. Are you returning to work?","Anna: I still have time. And this sun feels so good!","Ashley: Um, Anna, what does your boss look like?","Anna: She is short. She has straight, light hair.","Ashley: Does she wear glasses?","Anna: Yes. Yes, she does.","Ashley: Is she wearing a blue sweater today?","Anna: How do you know that?","Ashley: She’s coming this way.","Anna: Oh no! Hide me!","Ashley: Um, bye, Anna. Call me later.","Anna: Bye, Ashley! Talk to you later!","Caty: Anna? Is that you?","Anna: Ms. Weaver! Hi!","Caty: What are you doing behind that bench?","Anna: I am looking for my, my … stick. Here it is.","Anna: I am people-watching. Oh! But it’s time to return to work!","Caty: No need to hurry. I love people-watching too! Let’s sit!","Anna: Sure! Ahh.","Caty: It’s a beautiful day, isn’t it?","Anna: Yes. Yes, it is, Ms. Weaver.","Anna: People-watching in D.C. is fun. It makes me forget the time!","Anna: Until next time! Ahh."],"words":[["curly","adj.","卷曲的（尤指卷发）"],["look like","idiom","看起来像；长得像"],["people-watch","v.","坐着看路人；观察来往行人（一种休闲活动）"],["have a seat","idiom","请坐（礼貌说法）"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-15-i-love-people-watching-discourse.htm"},{"n":16,"en":"Where Are You From?","zh":"你来自哪里？","intro":"In this lesson Anna interviews tourists on the National Mall in Washington, DC. She learns about where they are from and the languages they speak.","script":["Anna: Hello! Washington, D.C. has many tourists! People from different countries come here. Today, my job is to interview tourists. I have to learn why they come here. This is very exciting! Excuse me. I’m Anna Matteo from The News. Do you have time for an interview?","Sabrina: Sure, I have time.","Anna: What is your name?","Sabrina: My name is Sabrina.","Anna: What country are you from?","Sabrina: I’m from Bangladesh.","Anna: So, you are Bangladeshi.","Sabrina: That’s right! My nationality is Bangladeshi.","Anna: Do you like Washington, D.C.?","Sabrina: Yes! The city is very beautiful!","Anna: What do you like to do in Washington D.C.?","Sabrina: I like history. So, I like walking around and looking at all the monuments and memorials. They make history come alive!","Anna: Washington has many monuments and memorials. The Washington Monument is behind us! Which is your favorite?","Sabrina: I really like Lincoln Memorial. It is very beautiful. And it feels like Abraham Lincoln is still alive.","Anna: Awesome. Thank you for your time, Sabrina!","Sabrina: You’re welcome.","Anna: Let’s find another tourist.","Anna: Oh! Excuse me. I am Anna Matteo from The News. Do you have time for a couple of questions?","Louis: Sure!","Anna: Are you from Washington, D.C.?","Louis: No, I’m not.","Anna: What is your name and where are you from?","Louis: My name is Louis. And I’m from China.","Anna: What languages do you speak?","Louis: I speak Chinese and English.","Anna: What do you like about Washington DC?","Louis: I like the museums. I really like the art museums.","Anna: Many of the museums are free.","Louis: I like that too!","Anna: Awesome! Thanks for your time, Louis.","Louis: You’re very welcome. Bye!","Anna: Now, let’s find another tourist!","Anna: Hello! I am Anna Matteo from The News. Do you have time to answer a couple of questions?","Mehrnoush: Sure!","Anna: What is your name and where’re you from?","Mehrnoush: My name is Mehrnoush. I am from Iran. I’m Iranian.","Anna: What language do they speak in Iran? Is it Persian?","Mehrnoush: They speak Farsi.","Anna: What do you like to do in Washington DC?","Mehrnoush: Well, I like learning about government and politics.","Anna: Washington has many politicians!","Mehrnoush: It does! I want to see the U.S. Capitol.","Anna: Look, you are very near.","Mehrnoush: I am!","Anna: Have fun!","Mehrnoush: Thanks!","Anna: There you have it. Tourists from all over the world come to Washington, D.C. They all like doing and seeing different things in the city. This is Anna Matteo reporting for The News. Until next time!","Anna: Is that okay? Awesome! Now, I want to do my favorite thing in the city … ride the carousel!"],"words":[["carousel","n.","旋转木马；也指机场行李传送带"],["memorial","n.","纪念物；纪念馆、纪念碑（纪念已故者或事件）"],["monument","n.","纪念碑；历史遗迹"],["nationality","n.","国籍"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-16-where-are-you-from-discourse.htm"},{"n":17,"en":"Are You Free on Friday?","zh":"你周五有空吗？","intro":"In this lesson Anna tries to plan to see a movie with a friend. But they are both very busy. Will they find a time to get together? What will they do?","script":["Anna: This city is very interesting, I really like my job, and I have some good friends! Speaking of friends … I see one now! Marsha! Hi!","Marsha: Hi, Anna. What’s going on?","Anna: Not much. How about you?","Marsha: Busy as usual. Hey, do you wanna see a movie with me?","Anna: Sure! I never have time to see a movie. When?","Marsha: Are you busy this Thursday at 6pm?","Anna: Let’s see …. I’m busy. I am going to tap dance with my friends Thursday night.","Marsha: Tap dancing? That sounds fun!","Anna: I’m still learning. But it is fun!","Anna: Are you busy on Friday night?","Marsha: Yes. Friday nights are when I visit my parents.","Anna: What do you and your family do together?","Marsha: We always eat dinner together and sometimes we play board games.","Anna: Playing board games is fun, too! The word game Scrabble is my favorite.","Marsha: I like Connect Four!","Anna: I’m not busy Monday night. Are you?","Marsha: I am busy on Monday night. I’m going to jog in the park with my friend. Do you jog?","Anna: Oh! I always jog. Well, sometimes I jog. Okay, I never jog. But I will try because it is good for you.","Marsha: I always feel great after I jog.","Marsha: How about on Wednesday night?","Anna: Wednesday night I am not busy. Oh, no, wait. This Wednesday night I will be busy.","Marsha: What are you doing?","Anna: I’m going to teach children how to play the ukulele.","Anna: Now, children, play “C.” Good. I like your “C.”","Marsha: The world does need more ukulele players.","Anna: Marsha, it looks like we’ll never have time to see a movie.","Anna: Wait a minute. Are you busy now?","Marsha: It’s Saturday afternoon. This is always when I do my errands.","Anna: Okay, but the new Star Wars movie is gonna start in 30 minutes.","Marsha: I’ll do my errands on Sunday. Let’s go!","Anna: Most days of the week, people are really busy. But it’s important to find time to be with your friends!","Anna: Until next time! * Connect Four is a two-player connection game using colored discs."],"words":[["Scrabble","trademark.","拼字游戏（用字母瓷砖拼单词的桌游）"],["tap dance","n.","踢踏舞"],["ukulele","n.","尤克里里；四弦小吉他"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-17-are-you-free-on-friday-discourse.htm"},{"n":18,"en":"She Always Does That","zh":"她总是那样","intro":"In this lesson Anna reads the news for the first time. She learns that there is a right way and a wrong way to read the news.","script":["Anna: Hello, from Washington, D.C.! Today at work I am reading the news for the first time. I am really nervous. But my boss, Ms. Weaver, is here to help me.","Caty: Now, Anna, remember. When we read the news we are always reading facts. We never show our feelings.","Anna: Sure thing, Ms. Weaver.","Caty: Great. Are you ready?","Anna: Yes.","Caty: Okay, let’s try the first story!","Anna: Hello, and welcome to The News.","Anna: A new book is very popular with children and families. This is it.","Anna: It is about a lost duckling. The duck's mother cannot find him.","Caty: Stop! Anna, when you say the words “duck” and “duckling” you look really sad.","Anna: I do?","Caty: Yes. Sad is a feeling.","Anna: Sad is not a fact. Sorry. Let me try again.","Caty: Okay, she’s trying again! And go.","Anna: Hello, and welcome to The News. A new book is very popular with children and families. This is it.","Anna: It is about a lost duckling. The duck’s mother can not find ‘im. But a family gives him a home.","Caty: Stop! Anna, you are doing it again.","Anna: This story is very sad.","Caty: I have an idea. Let’s read the second story. She’s reading the second story. And … go!","Anna: Hello , and welcome to The News. In Indiana, a grandmother is the first 80-year-old woman to win The Race Car 500.","Anna: That is awesome!","Caty: Stop! Stop! Anna, please -- no feelings.","Anna: Right. But it is awesome that an 80-year-old grandmother wins a car race.","Caty: Just the facts, Anna.","Anna: Right.","Anna: Hello, and welcome to The News. In Indiana, a grandmother is the first 80-year-old woman to win The Race Car 500.","Anna: She rarely talks to reporters. But when she does, she often says, “Nothing can stop me now!”","Anna: I am very happy for her!","Caty: Stop, stop, stop!! Anna, you cannot say you are happy.","Anna: But I am happy.","Caty: But you can’t say it.","Anna: Why?","Caty: This is the News. Happy and sad are feelings. You can’t have them in The News.","Anna: Okay. I got it.","Caty: Okay. Let’s try the third story. She’s reading the third story!","Anna: Hello and welcome to The News. City politicians in Big Town are using city money to have a big party on a cruise ship. They are taking the money for the party from the children’s library.","Anna: What?! That makes me very angry.","Caty: No, no, no! Anna, you cannot say you are angry! This is The News!!!","Anna: What can I do, Ms. Weaver? Take out my feelings and put them here … on the news desk?","Caty: Yes. Yes. That’s right! Now you’ve got it!","Caty: Let’s repeat the first story.","Anna: This is going to be a very long day.","Anna: Until next time!"],"words":[["cruise ship","n.","邮轮；游轮"],["duckling","n.","小鸭子；鸭宝宝"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-18-she-always-does-that-discourse.htm"},{"n":19,"en":"When Do I Start?","zh":"我什么时候开始上班？","intro":"In this lesson Anna has to walk to work because the Metro is closed. She calls to tell her boss she is late. Ms. Weaver wants her to come and talk about a new","script":["Anna: Hi there! Summer in Washington, D.C. is hot and sunny. I always ride the Metro to work. Riding the Metro is cool and fast. But today it’s closed. So, I am walking to work. (On the phone) Ms. Weaver, I am late this morning. The Metro is closed. So, I am walking to work.","Caty: That’s too bad. It’s really hot today.","Anna: Yes it is.","Caty: When you arrive, please come to my office. I have important news to tell you.","Anna: Of course. Good-bye. My boss has news for me. The question is: Is it good news or bad news? (At work)","Anna: Hello, Ms. Weaver.","Caty: Anna, I have good news and I have bad news. Which do you want to hear first?","Anna: The good news. No … okay, the bad news.","Caty: The bad news is you are not good at reading the news.","Anna: Oh. I am very sorry to hear that.","Caty: So, starting next month you will not read the news.","Anna: Next month is July. You are firing me in July.","Caty: No. I am not firing you in July … or in August or in September. That is the good news.","Anna: Okay. You are not firing me. I am not reading the news. What will I be doing?","Caty: Well, you are good at asking questions. You are good at talking to people. You are good at showing your feelings. And you are great at being silly.","Anna: Thank you, Ms. Weaver. But what does all that mean?","Caty: I have a new assignment for you! Your skills are perfect for a new show … a children’s show.","Anna: A children’s show ... That is awesome! When do I start?","Caty: You start next month. Start thinking of ideas for the show.","Anna: I have tons of ideas! I can show children what it’s like in outer space ...","Caty: Great …","Anna: … or in the deep, dark ocean …","Caty: Those are great ideas, Anna. Please go think of more … at your desk.","Anna: Yes. What other things can I show them? Mt. Everest! Everyone has different skills. You have skills. I have skills. The important thing is to know what you are good at. Until next time!"],"words":[["assignment","n.","任务；被指派的工作或作业"],["fire","v.","开除；解雇"],["outer space","n.","太空；外层空间"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-19-when-do-i-start-discourse.htm"},{"n":20,"en":"What Can You Do?","zh":"你会做什么？","intro":"In this lesson Anna meets her friend Pete in a coffee shop. Pete needs a job. Can Anna help him to find the right job for him?","script":["Anna: Hi, there! Washington, D.C. is a great place to work. Many people here work in government and politics. But there are many other jobs. You can work at a hospital; a university. You can work in a coffee shop. Wait a minute, I think I see a friend of mine. Pete? Is that you?","Pete: Hi, Anna.","Anna: You look different. Your beard … is really big.","Pete: You don’t like it, do you?","Anna: No, no. You just look … different. (To server) Thank you. So, what’s wrong? You look sad.","Pete: I don’t have a job.","Anna: Sorry, I can’t hear you.","Pete: I do not have a job!","Anna: Oh. I’m sorry to hear that, Pete.","Pete: I don’t have a skill.","Anna: Everyone has a skill. You need to find yours.","Pete: I don’t know, Anna.","Anna: Pete, I am good at asking questions. Let me ask you some.","Pete: Really, Anna? Can you help me?","Anna: Yes, I can. Let me help.","Pete: Sure, Anna. Maybe you can help.","Anna: Can you write code?","Pete: Sure, c-o-l-d. How is this going to help?","Anna: No, not “cold.” Code; you know, for making phone apps, or websites. You can make tons of money writing code.","Pete: Tons of money? But I can’t code.","Anna: Next question. Can you drive?","Pete: Do you mean drive a race car? It’s really hard to be a race car driver. First, you need a race car ...","Anna: No, I mean drive a taxi or drive a bus.","Pete: No, I always fall asleep when I drive.","Anna: Oh, that’s not good. Next question. Can you teach? You can be a teacher in a school.","Pete: No, I cannot teach.","Anna: Can you cook? You can be a chef in a restaurant.","Pete: No, I can’t code! I can’t teach! I can’t cook! Anna, I can’t do anything. This is sad. I’m gonna write about my feelings in my blog.","Anna: You write a blog?","Pete: Yeah, I write a blog.","Anna: How many followers do you have?","Pete: I don’t know … 59,538.","Anna: Pete, that's a lot of followers! You can make money writing!","Pete: Writing is easy. Everyone can write.","Anna: Not everyone can write well. You can be a writer!","Pete: I can be a writer. I can be a writer! I can be a writer! Thanks, Anna.","Marsha: Hi, Pete. Hi, Anna.","Pete: Hi, Marsha. Excuse me, I have to go.","Marsha: Where are you going?","Pete: I’m going to be a writer!","Marsha: Good luck, Pete! (To Anna) He does know that it’s not easy to be a writer, doesn’t he?","Anna: There are many different jobs you can have in Washington, D.C. Pete wants to be a writer. I wish him luck. Lots of luck. Until next time!"],"words":[["chef","n.","主厨；专业厨师（区别于一般做饭的 cook）"],["code","v.","编程；写代码"],["follower","n.","粉丝；关注者（社交媒体上）"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-20-what-can-you-do-discourse.htm"},{"n":21,"en":"Can You Come to the Party?","zh":"你能来参加聚会吗？","intro":"In this lesson Anna meets her friend Marsha in a coffee shop. Marsha asks Anna to come to a party. But Anna has to take a driving test. Can Anna come to the party?","script":["Anna: Hi there! Washington, D.C. has some great coffee shops. My favorite is this one -- Busboys & Poets.","Anna: Actually it’s more than a coffee shop. It’s also a bookstore, a restaurant and a theater!","Anna: Marsha and I love coming here.","Marsha: Hey, Anna, my friend is having a party on Saturday. Can you come with me?","Anna: Sorry, I can’t come with you. I have to get my driver’s license.","Marsha: Will you be busy all day?","Anna: I don’t know. First, I have to take a test on the computer. Then I have to take a test in the car.","Marsha: But you have to take the test during the day, don't you?","Anna: Yes.","Marsha: The party is at night.","Anna: Oh. Then I can come with you to the party on Saturday night.","Marsha: Great! I have to help my friend with the party. Can you help me?","Anna: Sure. That sounds like fun.","Marsha: Everyone has to bring something or do something. You can bring food, or you can perform.","Anna: Really, I can perform?","Marsha: You can! Can you?","Anna: Yes! I can recite poetry. (Anna is in a club reciting a poem) - A poem - Light dark Light dark Darkness Dark","Marsha: In this country, nobody recites poetry at parties. Um … can you do anything else?","Anna: Hmm, yes. I can do a card trick. (Anna is doing a card trick) Your card is the 10 of diamonds! No? Pick a card. Any card. Here, just pick this one. Great!","Marsha: Anna, maybe you can just bring food.","Anna: No, I can’t cook. And I really want to perform. You know, there is one thing I can do. (Anna plays a song on the ukulele and sings) Trouble in mind. I’m blue... But I won't be blue always The sun's gonna shine in my back door some day.*","Marsha: That’s it! You can sing at the party. Now, I have to go shopping for food.","Anna: Can I help? I’m not busy right now.","Marsha: Sure, let’s go!","Anna: We have to go. I have to help Marsha shop. And I have to practice my song! Trouble in mind. I’m blue...","Anna: Until next time! *The song Trouble in Mind was written by jazz pianist Richard M. Jones."],"words":[["driver’s license","n.","驾照；驾驶执照"],["poetry","n.","诗；诗歌（总称）"],["recite","v.","背诵；朗诵"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-21-can-you-come-to-the-party-discourse.htm"},{"n":22,"en":"Next Summer…","zh":"明年夏天……","intro":"In this lesson Anna and her producer, Amelia, are planning the new children's show. Anna has lots of ideas for the show. Will Amelia like them and work well with","script":["Anna: Washington, D.C. has four seasons: winter, spring, summer and autumn or fall. My favorite season is summer because of summer vacation!Hey, that will be a great subject for my new work assignment -- the children’s show. I can teach what families in the U.S. do during summer vacation.Today, I’m planning the show with Amelia. This is the first time we are working together. I hope we can work well together. Hi, Amelia!","Amelia: Hi, Anna! So, what are we going to talk about on the first show?","Anna: I want to talk about summer vacation.","Amelia: That will be fun! Are you going on vacation this summer?","Anna: No. This summer I am too busy.","Amelia: That’s too bad.","Anna: It’s okay. I can go on vacation next summer. This show will be a lot of fun too!","Amelia: So, Anna, what’s the plan for the show?","Anna: First, we’re going to introduce the subject. Then we can show pictures and video.","Amelia: We can show tons of video!","Anna: Right! We can interview children and have guests, too.","Amelia: Kids can ask us questions.","Anna: Great idea! Finally, we can read the questions and tell them where to learn more.","Amelia: Okay, let’s try it!","Anna: Let’s do it!","Anna: Hi there! And welcome to … Amelia, we don’t have a name for the show.","Amelia: We’ll think of a name later. For now, we'll call it “The Show.”","Anna: Great. Hi there! And welcome to “The Show.”","Anna: Today we are going to take you on a summer vacation! You will see popular things to do on vacation!","Anna: One is camping. When you go camping, you cook, sleep and play outdoors!","Amelia: When I go camping, Anna, I like to go hiking and fishing.","Anna: Me, too. Those are fun things to do when you go camping!","Anna: These people are hiking.","Amelia: Okay, let’s talk about the next vacation.","Anna: Another popular summer vacation is going to an amusement park. At an amusement park, you go on rides and eat lots of fun food!","Amelia: I love cotton candy … ! Anna & Amelia: and rollercoasters!","Amelia: This show is going to be a lot of fun.","Anna: I know!","Anna: This is riding a rollercoaster!","Amelia: Whoooo! What is the last vacation?","Anna: One of the most popular vacations is … going to the beach! Anna & Amelia: I love the beach!","Anna: When I see that blue ocean, I want to leave Washington, D.C. immediately and go to the beach!","Anna: Maybe next summer.","Amelia: But right now, it’s time to work!","Anna: Right. Until next time ..."],"words":[["amusement park","n.","游乐园"],["cotton candy","n.","棉花糖"],["rollercoaster","n.","过山车"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-22-next-summer-discourse.htm"},{"n":23,"en":"What Do You Want?","zh":"你想要什么？","intro":"In this lesson Anna and her boss go on a trip around the world. That is, they eat foods from around the world. What will they find?","script":["Anna: Washington, D.C. has great food from all over the world.","Anna: Today I’m having lunch with my boss. Ms. Weaver says we’re going on a trip around the world. But she knows I only have an hour for lunch! Silly woman.","Jonathan: Hi, Anna!","Anna: Hi Jonathan! Hey, we are meeting Ms. Weaver for lunch at noon, aren’t we?","Jonathan: Yes.","Anna: What time is it now?","Jonathan: 11:50.","Anna: 11:50! We have to go!","Anna: So, where is this world food restaurant?","Caty: We’re not eating at a restaurant.","Anna: Where are we eating?","Caty: We are eating at ... food trucks!","Anna: Food trucks … awesome! What’s a food truck?","Caty: These are food trucks!","Anna: Wow!","Jonathan: Whoa!","Caty: Okay, Jonathan, you will buy the first dish. Here is $10. Surprise us!","Jonathan: Okay, I’ll be back in 15 minutes.","Anna: What country do I want to visit?","Caty: Anna, you pick the second country. Here is $10.","Anna: I want chicken.","Caty: The food truck, over there, has great chicken.","Anna: Awesome!","Caty: After you buy your food, meet me here.","Jonathan: Excuse me, I’ll have the shrimp.","Jonathan: Oh, you’re out of shrimp. Okay, I’ll have the beef then.","Anna: Hello. I want the chicken dish.","Truck worker: We're out of chicken.","Anna: You're out of chicken.","Worker: Yep.","Anna: I’ll try another food truck. Thanks!","Worker: You're welcome.","Jonathan: Okay, here is your change. The dish is $7. So, here is 1, 2, 3 dollars back from your 10.","Caty: Great.","Jonathan: Where’s Anna? Is she dancing by that food truck?","Caty: Yes. Yes, she is.","Anna: Ms. Weaver, here is your change. The dish costs $5. So - $5 back.","Caty: Thanks, Anna. But where is the food?","Anna: I’m eating it. The Peruvian chicken is delicious! Try some! (Caty and Jonathan shake their heads “no”)","Caty: Well, we still have $8! What do you want now?","Anna: We can buy dessert!","Caty: I’ll buy dessert.","Anna: In Washington, D.C., you can travel around the world … with food trucks! And it does not cost a lot.","Anna: Until next time!"],"words":[["dessert","n.","甜点；餐后甜食"],["shrimp","n.","虾；小虾"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-23-what-do-you-want-discourse.htm"},{"n":24,"en":"Yesterday Was Amazing!","zh":"昨天太棒了！","intro":"In this lesson Anna discovers a festival - the Smithsonian Folklife Festival on the National Mall. What does she learn there about Basque culture?","script":["Anna: Yesterday was the most amazing day. I want to tell my friend back home about it. So, I am writing her a letter!","Anna: Dear Penelope, Life in Washington, D.C. is interesting. I see something new every day -- like yesterday. Yesterday started like a usual work day.","Anna: I said, \"Yesterday started like a usual work day.\" Anna's voice: I was at work. And I wanted a break. So, I walked and walked … and walked. Then, I saw something! It was a festival -- a big festival!","Anna: It is the Smithsonian Folklife Festival. Anna's voice: Yes. It was the Smithsonian Folklife Festival. Every year the festival shows different cultures. This year one of the cultures was the Basque culture. There was dancing and food and games!”","Anna: I am dancing a traditional Basque dance. Anna's voice: At the festival, I danced a traditional Basque dance!","Anna: They are cooking traditional Basque food. Anna's voice: They cooked a lot of traditional Basque food.","Anna: They are playing a game. It’s a kind of handball. What do they call it? They call it pilota! Anna's voice: They played a game with their hands and a small ball. It’s a kind of handball. But this game is called pilota.","Anna: This is beautiful! This is traditional Basque art.","Anna: They are making a traditional Basque ship. This festival is a lot of fun! Anna's voice: The whole day was a lot of fun!","Anna: Who said that? I want to write my friends and tell them about my day!","Anna: … So, I wanted to tell you about my day! Please, my friend, come visit Washington, D.C. soon. There is a lot to do! Until next time … Anna."],"words":[["handball","n.","手球（用手击球的球类运动）"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-24-yesterday-was-amazing-discourse.htm"},{"n":25,"en":"Watch out!","zh":"小心！","intro":"In this lesson Anna learns about a new game, \"Catch Americana.\" She walks around the memorials to U.S. Presidents and learns fun facts by playing the game.","script":["Anna: Hello from Washington, DC! This city has many monuments and memorials.","Anna: Today I am visiting the ones built in memory of our Presidents: Washington, Jefferson, Lincoln and Roosevelt.","Anna: I want to learn more about them.","Anna: Hey! Watch out!","Dan: Sorry! I didn't see you.","Anna: You were not looking. You should be more careful.","Dan: I know I should be more careful. But this game is really fun.","Anna: What kind of game?","Dan: You have to find things that aren't really there.","Anna: How can you find things that aren’t really there?","Dan: They're in your phone. See?","Anna: I see. It’s like a scavenger hunt.","Dan: That’s right!","Anna: I don’t have time for games. I want to learn about U.S. presidents.","Dan: Then you should play this game! When you find an American symbol, you win points and a Fun Fact about a U.S. President.","Anna: I have time for this game!","Dan: Here are the symbols that I caught: the Statue of Liberty for 20 points, Uncle Sam for 40 points and the American flag for 60 points.","Anna: What symbol are you looking for now?","Dan: I am looking for the bald eagle. That is 100 points! It should be near the Washington Monument.","Anna: This game is awesome.","Dan: You ought to buy the app right now. It’s called “Catch Americana.”","Anna: Got it. Catch Americana.","Anna: Thanks! Good luck!","Dan: Good luck to you too!","Anna: This is the Jefferson Memorial. I know that Thomas Jefferson signed the Declaration of Independence! Now, where is that symbol?","Anna: Here it is! My first one. It’s an American flag! I won 60 points!","Anna: An American flag works well for Thomas Jefferson*. I see lots of American flags on Independence Day!","Anna: Where is my Jefferson Fun Fact?","Voice: In his lifetime, Thomas Jefferson wrote about 19,000 letters!","Anna: I did not know that. Where is the next symbol?"],"words":[["ought to","modal verb.","应该（与 should 接近，语气更正式）"],["scavenger hunt","n.","寻宝游戏（按清单找齐指定物品的游戏）"],["Statue of Liberty","n.","自由女神像"],["Uncle Sam","n.","山姆大叔（美国政府、美国的象征形象）"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-25-watch-out-discourse.htm"},{"n":26,"en":"This Game is Fun!","zh":"这场比赛真有意思！","intro":"In this lesson Anna plays the game \"Catch Americana\" and learns more about U.S. Presidents. She also learns to watch where she walks!","script":["Anna: This is the Roosevelt Memorial. Where is the symbol? Anna remembers that Dan said: You have to find things that aren't really there. ... When you find an American symbol, you win points and a Fun Fact about a U.S. President.","Anna: Yay! I found Uncle Sam and I won another 40 points! What is the Fun Fact?","Voice: Franklin Roosevelt was the first to fly in a plane as president!","Anna: I didn't know that. This is a really beautiful memorial.","Anna: This is the Lincoln Memorial! Where is the symbol?","Anna: I found it! The Statue of Liberty! Please give me my Fun Fact.","Voice: Abraham Lincoln was a great wrestler!","Anna: I didn't know that. Lincoln wanted freedom for all people. So, the Statue of Liberty works well.","Anna: And I won 20 points! Time to find the next symbol.","Dan: Hey! Look out!","Anna: Sorry. Hey, it's you! Now, I should be more careful.","Dan: That’s okay.","Anna: This game is a lot of fun. Hey, what’s your name?","Dan: Dan. What’s yours?","Anna: Anna.","Dan: Like Americana!","Anna: Yeah, I guess so.","Dan: Did you find any symbols?","Anna: Yes, I found three and won 120 points!","Dan: Me too. But, did you find the bald eagle?","Anna: No. Did you?","Dan: No.","Anna: First one to find it wins?","Dan: Anna, look out for that tree!","Anna: I learned a lot about presidents with this game. But I ought to be more careful. Until next time …!"],"words":[["Look out","phrasal verb.","小心！当心！（提醒有危险）"],["wrestler","n.","摔跤运动员；职业摔角手"]],"url":"https://www.funeasyenglish.com/new-american-english-standard-conversation-voice-of-america-voa-learning-english-for-beginners-lesson-26-this-game-is-fun-discourse.htm"}];var GROUPS = [
+        {title:"第一阶段 · 认识新朋友，安顿新家", sub:"第 1–13 课", from:1, to:13},
+        {title:"第二阶段 · 日常安排，第一次说过去", sub:"第 14–26 课", from:14, to:26},
+        {title:"第三阶段 · 出门活动，说自己的经历", sub:"第 27–39 课", from:27, to:39},
+        {title:"第四阶段 · 合作、健康与新的开始", sub:"第 40–52 课", from:40, to:52}
+      ];
+
+      var $ = function(id){ return document.getElementById(id); };
+      var todayIdx = (function(){
+        var now = new Date();
+        var start = new Date(now.getFullYear(),0,0);
+        var day = Math.floor((now - start) / 86400000);
+        return day % 52;
+      })();
+      var current = todayIdx;
+      var fontStep = 0;
+
+      function splitLine(raw){
+        var m = raw.match(/^([A-Z][A-Za-z.'’\- ]{0,24}):\s+([\s\S]+)$/);
+        if(m && m[1].indexOf(" ") < 12 && !/[.!?]$/.test(m[1])){ return {speaker:m[1].trim(), text:m[2].trim()}; }
+        /* lines like "Anna: (sees...) ..." still match above; pure narration has no colon prefix */
+        return {speaker:"", text:raw};
+      }
+      /* ---------- 目录 ---------- */
+      function lessonItem(L){
+        var li = document.createElement("li");
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "lesson-item";
+        var hay = (L.n + " " + L.en + " " + L.zh + " " + L.intro + " " + L.script.join(" ") + " " + L.words.map(function(w){return w[0];}).join(" ")).toLowerCase();
+        b.setAttribute("data-search", hay);
+        var badge = (L.n - 1 === todayIdx) ? '<span class="today-badge">今日</span>' : "";
+        b.innerHTML = '<span class="num">' + L.n + '</span>' +
+          '<span class="tt"><span class="e en"></span><span class="z"></span><span class="meta"></span></span>' +
+          badge + '<span class="arrow" aria-hidden="true">›</span>';
+        b.querySelector(".e").textContent = L.en;
+        b.querySelector(".z").textContent = "第 " + L.n + " 课 · " + L.zh;
+        b.querySelector(".meta").textContent = "原文 " + L.script.length + " 句" + (L.words.length ? " · 难词 " + L.words.length + " 个" : " · 无难词");
+        b.addEventListener("click", function(){ openLesson(L.n - 1); });
+        li.appendChild(b);
+        return li;
+      }
+      function renderGroups(){
+        var wrap = $("groups"); wrap.innerHTML = "";
+        GROUPS.forEach(function(g){
+          var h = document.createElement("div");
+          h.className = "group-title"; h.setAttribute("data-group", g.from);
+          h.innerHTML = "<h2></h2><span></span>";
+          h.querySelector("h2").textContent = g.title;
+          h.querySelector("span").textContent = g.sub;
+          var ul = document.createElement("ul");
+          ul.className = "lesson-list"; ul.setAttribute("data-group", g.from);
+          LESSONS.slice(g.from - 1, g.to).forEach(function(L){ ul.appendChild(lessonItem(L)); });
+          wrap.appendChild(h); wrap.appendChild(ul);
+        });
+      }
+
+      /* ---------- 详情：生词标注 ---------- */
+      var currentVocab = null;
+      function escHtml(t){
+        return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function vocabForms(raw){
+        var forms = [];
+        raw.split("/").forEach(function(part){
+          var pieces = part.split(/\s+or\s+/i);
+          pieces.forEach(function(piece){
+            var m = piece.match(/\(([^)]+)\)/);
+            var main = piece.replace(/\([^)]*\)/g, " ").replace(/[!.,;:]+$/g, "").trim().toLowerCase().replace(/\s+/g, " ");
+            if(main) forms.push(main);
+            if(m){
+              var inner = m[1].trim().toLowerCase();
+              if(/^[a-z][a-z\s\-']+$/.test(inner) && inner.indexOf("informal") === -1 && inner.length > 1) forms.push(inner);
+            }
+          });
+        });
+        return forms.filter(function(f, i){ return f && forms.indexOf(f) === i; });
+      }
+      function addVariants(map, form, entry){
+        var vars = [form];
+        if(/[^aeiou]y$/.test(form)){ vars.push(form.slice(0, -1) + "ies"); vars.push(form.slice(0, -1) + "ied"); }
+        if(/e$/.test(form)){ vars.push(form + "d"); vars.push(form.slice(0, -1) + "ing"); }
+        if(/(s|x|z|ch|sh)$/.test(form)) vars.push(form + "es");
+        vars.push(form + "s"); vars.push(form + "ed"); vars.push(form + "ing"); vars.push(form + "er"); vars.push(form + "ers");
+        vars.forEach(function(v){ if(!map[v]) map[v] = entry; });
+      }
+      function buildVocab(L){
+        var entries = L.words.map(function(pair, i){
+          return { i: i, word: pair[0], pos: pair[1] || "", def: pair[2] || "", forms: vocabForms(pair[0]) };
+        });
+        var single = {}; var phrases = [];
+        entries.forEach(function(e){
+          e.forms.forEach(function(f){
+            if(f.indexOf(" ") !== -1) phrases.push({ form: f, entry: e });
+            else addVariants(single, f, e);
+          });
+        });
+        phrases.sort(function(a, b){ return b.form.length - a.form.length; });
+        return { entries: entries, single: single, phrases: phrases };
+      }
+      function highlightSingles(seg, ctx){
+        return escHtml(seg).replace(/[A-Za-z]+(?:['\u2019\-][A-Za-z]+)?/g, function(tok){
+          var key = tok.toLowerCase().replace(/\u2019/g, "'");
+          var e = ctx.single[key] || ctx.single[key.replace(/'s$/, "")] || ctx.single[key.replace(/\u2019s$/, "")];
+          if(!e) return tok;
+          return '<mark class="vocab" data-vi="' + e.i + '">' + tok + '</mark>';
+        });
+      }
+      function highlightHTML(text, ctx){
+        var lower = text.toLowerCase().replace(/\u2019/g, "'");
+        var ranges = [];
+        ctx.phrases.forEach(function(ph){
+          var f = ph.form.replace(/\u2019/g, "'");
+          var idx = 0;
+          while(true){
+            var pos = lower.indexOf(f, idx);
+            if(pos === -1) break;
+            var end = pos + f.length;
+            var beforeOk = pos === 0 || /[^a-z]/.test(lower.charAt(pos - 1));
+            var afterOk = end >= lower.length || /[^a-z]/.test(lower.charAt(end));
+            var overlap = ranges.some(function(r){ return pos < r.end && end > r.start; });
+            if(beforeOk && afterOk && !overlap) ranges.push({ start: pos, end: end, entry: ph.entry });
+            idx = pos + 1;
+          }
+        });
+        ranges.sort(function(a, b){ return a.start - b.start; });
+        var out = ""; var cur = 0;
+        ranges.forEach(function(r){
+          out += highlightSingles(text.slice(cur, r.start), ctx);
+          out += '<mark class="vocab" data-vi="' + r.entry.i + '">' + escHtml(text.slice(r.start, r.end)) + '</mark>';
+          cur = r.end;
+        });
+        out += highlightSingles(text.slice(cur), ctx);
+        return out;
+      }
+      function showVocab(entry){
+        $("vbWord").textContent = entry.word;
+        $("vbPos").textContent = entry.pos;
+        $("vbDef").textContent = entry.def;
+        $("vocabBar").classList.add("show");
+      }
+      function hideVocab(){ $("vocabBar").classList.remove("show"); }
+
+      function openLesson(idx){
+        hideVocab();
+        current = idx;
+        var L = LESSONS[idx];
+        currentVocab = buildVocab(L);
+        $("dKicker").textContent = "LESSON " + L.n + " · 第 " + L.n + " 课 / 共 52 课";
+        $("dEn").textContent = L.en;
+        $("dZh").textContent = L.zh;
+        $("dScriptMeta").textContent = "共 " + L.script.length + " 句";
+        $("dWordsMeta").textContent = L.words.length ? ("共 " + L.words.length + " 个") : "无难词";
+
+        var sc = $("dScript"); sc.innerHTML = "";
+        L.script.forEach(function(raw){
+          var s = splitLine(raw);
+          var row = document.createElement("div"); row.className = "line";
+          if(s.speaker){
+            var sp = document.createElement("span"); sp.className = "speaker"; sp.textContent = s.speaker;
+            row.appendChild(sp);
+          }
+          var p = document.createElement("p"); p.className = "txt en" + (s.speaker ? "" : " narr");
+          p.innerHTML = highlightHTML(s.text, currentVocab);
+          row.appendChild(p);
+          sc.appendChild(row);
+        });
+
+        var w = $("dWords"); w.innerHTML = "";
+        if(!L.words.length){
+          var li0 = document.createElement("li");
+          li0.textContent = "这一课没有难词注释——词都在常用范围内，直接读原文就行。";
+          w.appendChild(li0);
+        }
+        L.words.forEach(function(pair){
+          var li = document.createElement("li");
+          var head = document.createElement("span");
+          var ws = document.createElement("span"); ws.className = "w en"; ws.textContent = pair[0];
+          head.appendChild(ws);
+          if(pair[1]){ var ps = document.createElement("span"); ps.className = "pos en"; ps.textContent = pair[1]; head.appendChild(ps); }
+          li.appendChild(head);
+          if(pair[2]){ var df = document.createElement("span"); df.className = "def"; df.textContent = pair[2]; li.appendChild(df); }
+          w.appendChild(li);
+        });
+
+        $("dOfficial").innerHTML = '本课原文页：<a href="' + L.url + '" target="_blank" rel="noopener">Fun Easy English 转载的 VOA 第 ' + L.n + ' 课</a>（页底注明 Source: Voice of America）。想看视频，在 VOA Learning English 官网搜 “Let’s Learn English Lesson ' + L.n + '”。';
+        $("prevBtn").disabled = (idx === 0);
+        $("nextBtn").disabled = (idx === LESSONS.length - 1);
+        $("nextBtn").textContent = (idx === LESSONS.length - 1) ? "已是最后一课" : "下一课 →";
+        var d = $("detail");
+        d.classList.add("open"); d.scrollTop = 0;
+        document.body.style.overflow = "hidden";
+      }
+      function closeLesson(){
+        hideVocab();
+        $("detail").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      $("dScript").addEventListener("click", function(ev){
+        var m = ev.target.closest ? ev.target.closest("mark.vocab") : null;
+        if(m && currentVocab){ var e = currentVocab.entries[parseInt(m.getAttribute("data-vi"), 10)]; if(e) showVocab(e); }
+      });
+      $("vbClose").addEventListener("click", hideVocab);
+
+      /* ---------- 搜索 ---------- */
+      $("search").addEventListener("input", function(){
+        var q = this.value.trim().toLowerCase();
+        var anyVisible = false;
+        document.querySelectorAll(".lesson-item").forEach(function(b){
+          var hit = !q || b.getAttribute("data-search").indexOf(q) !== -1;
+          b.parentElement.style.display = hit ? "" : "none";
+          if(hit) anyVisible = true;
+        });
+        document.querySelectorAll("[data-group]").forEach(function(el){
+          if(el.classList.contains("group-title")){
+            var ul = el.nextElementSibling;
+            var any = false;
+            ul.querySelectorAll("li").forEach(function(li){ if(li.style.display !== "none") any = true; });
+            el.style.display = any ? "" : "none";
+            ul.style.display = any ? "" : "none";
+          }
+        });
+        $("noresult").style.display = anyVisible ? "none" : "block";
+      });
+
+      /* ---------- 字号 ---------- */
+      function applyFont(){
+        var size = 18 + fontStep * 2;
+        document.documentElement.style.setProperty("--script-size", size + "px");
+      }
+      $("fontUp").addEventListener("click", function(){ if(fontStep < 2){ fontStep++; applyFont(); } });
+      $("fontDown").addEventListener("click", function(){ if(fontStep > -1){ fontStep--; applyFont(); } });
+
+      /* ---------- 初始化 ---------- */
+      renderGroups();
+      var T = LESSONS[todayIdx];
+      $("todayEn").textContent = "Lesson " + T.n + ": " + T.en;
+      $("todayIntro").textContent = T.intro;
+      var pv = $("todayPreview");
+      pv.innerHTML = "";
+      T.script.slice(0, 3).forEach(function(raw){
+        var p = document.createElement("p"); p.textContent = raw; pv.appendChild(p);
+      });
+      var more = document.createElement("p"); more.textContent = "… 全课共 " + T.script.length + " 句" + (T.words.length ? " · 难词 " + T.words.length + " 个" : " · 无难词"); pv.appendChild(more);
+      $("todayOpen").addEventListener("click", function(){ openLesson(todayIdx); });
+      $("backBtn").addEventListener("click", closeLesson);
+      $("prevBtn").addEventListener("click", function(){ if(current > 0) openLesson(current - 1); });
+      $("nextBtn").addEventListener("click", function(){ if(current < LESSONS.length - 1) openLesson(current + 1); });
+      document.addEventListener("keydown", function(e){ if(e.key === "Escape" && $("detail").classList.contains("open")) closeLesson(); });
+    </script>
+  <div style="text-align:center;padding:18px 12px 26px"><a href="voa52-2.html" style="font-size:17px;color:#2563eb;text-decoration:none">下半本：第 27–52 课 →</a></div></body>
+</html>
